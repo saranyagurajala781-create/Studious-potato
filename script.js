@@ -41,6 +41,43 @@ function saveLetterValue(letterName, value) {
   }
 }
 
+function getSharedLetterData() {
+  try {
+    const rawValue = new URLSearchParams(window.location.search).get('letters');
+    if (!rawValue) return null;
+    return JSON.parse(decodeURIComponent(rawValue));
+  } catch (error) {
+    console.warn('Could not read shared letter text.', error);
+    return null;
+  }
+}
+
+function persistLetterData() {
+  const lettersToShare = {};
+  let hasContent = false;
+
+  letterCards.forEach((card) => {
+    const textarea = card.querySelector('textarea');
+    const letterName = card.dataset.letter || 'letter';
+
+    if (textarea) {
+      lettersToShare[letterName] = textarea.value;
+      if (textarea.value.trim()) {
+        hasContent = true;
+      }
+    }
+  });
+
+  const url = new URL(window.location.href);
+  if (hasContent) {
+    url.searchParams.set('letters', encodeURIComponent(JSON.stringify(lettersToShare)));
+  } else {
+    url.searchParams.delete('letters');
+  }
+
+  window.history.replaceState({}, '', url.toString());
+}
+
 surpriseCards.forEach((card) => {
   const toggle = card.querySelector('.card-toggle');
   if (!toggle) return;
@@ -71,13 +108,26 @@ letterCards.forEach((card) => {
   if (!toggle) return;
 
   if (textarea) {
-    const savedValue = getStoredLetterValue(card.dataset.letter || 'letter');
+    const sharedLetters = getSharedLetterData();
+    const letterName = card.dataset.letter || 'letter';
+    const sharedValue = sharedLetters?.[letterName];
+    const savedValue = sharedValue !== undefined ? sharedValue : getStoredLetterValue(letterName);
+
     if (savedValue !== null) {
       textarea.value = savedValue;
     }
 
+    if (textarea.value.trim()) {
+      card.classList.add('open');
+      const letterToggle = card.querySelector('.letter-toggle');
+      if (letterToggle) {
+        letterToggle.setAttribute('aria-expanded', 'true');
+      }
+    }
+
     textarea.addEventListener('input', () => {
-      saveLetterValue(card.dataset.letter || 'letter', textarea.value);
+      saveLetterValue(letterName, textarea.value);
+      persistLetterData();
     });
   }
 
@@ -98,6 +148,8 @@ letterCards.forEach((card) => {
     }
   });
 });
+
+persistLetterData();
 
 quizQuestions.forEach((question) => {
   question.querySelectorAll('.option').forEach((button) => {
