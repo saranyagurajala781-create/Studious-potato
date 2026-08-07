@@ -45,13 +45,22 @@ function saveLetterValue(letterName, value) {
 
 function getSharedLetterData() {
   try {
-    const rawValue = new URLSearchParams(window.location.search).get('letters');
-    if (!rawValue) return null;
+    const searchParams = new URLSearchParams(window.location.search);
+    const encodedValue = searchParams.get('notes') || searchParams.get('letters');
+    if (!encodedValue) return null;
+
+    if (typeof LZString !== 'undefined') {
+      try {
+        return JSON.parse(LZString.decompressFromEncodedURIComponent(encodedValue));
+      } catch (error) {
+        // fall back to the older plain JSON format
+      }
+    }
 
     try {
-      return JSON.parse(rawValue);
+      return JSON.parse(encodedValue);
     } catch (error) {
-      return JSON.parse(decodeURIComponent(rawValue));
+      return JSON.parse(decodeURIComponent(encodedValue));
     }
   } catch (error) {
     console.warn('Could not read shared letter text.', error);
@@ -77,8 +86,13 @@ function buildShareUrl() {
 
   const url = new URL(window.location.href);
   if (hasContent) {
-    url.searchParams.set('letters', JSON.stringify(lettersToShare));
+    const encoded = typeof LZString !== 'undefined'
+      ? LZString.compressToEncodedURIComponent(JSON.stringify(lettersToShare))
+      : JSON.stringify(lettersToShare);
+    url.searchParams.set('notes', encoded);
+    url.searchParams.delete('letters');
   } else {
+    url.searchParams.delete('notes');
     url.searchParams.delete('letters');
   }
 
