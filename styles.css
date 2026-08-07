@@ -437,6 +437,29 @@ h1 {
   }
 }
 
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.share-link-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #140f24;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.share-link-status {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .letters-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

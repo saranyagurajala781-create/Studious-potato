@@ -56,7 +56,12 @@
             </span>
             <span class="toggle-indicator">+</span>
           </button>
-          <div class="card-body letters-grid">
+          <div class="card-body">
+            <div class="letter-actions">
+              <button type="button" class="share-link-btn" id="copy-share-link">Copy link with notes</button>
+              <span class="share-link-status" id="share-link-status">Share this link so your mom sees the notes.</span>
+            </div>
+            <div class="letters-grid">
             <div class="letter-card surprise-letter" data-letter="Dad">
               <button class="letter-toggle" type="button" aria-expanded="false">
                 <h3>From Dad</h3>
@@ -101,6 +106,7 @@
                 <textarea placeholder="Write your letter here..."></textarea>
               </div>
             </div>
+          </div>
           </div>
         </article>
 
@@ -171,6 +177,6 @@
       </section>
     </main>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
   </body>
 </html>

@@ -22,6 +22,8 @@ const letterCards = document.querySelectorAll('.surprise-letter');
 const quizQuestions = document.querySelectorAll('.quiz-question');
 const quizResult = document.getElementById('quiz-result');
 const checkButton = document.getElementById('check-quiz');
+const copyLinkButton = document.getElementById('copy-share-link');
+const shareLinkStatus = document.getElementById('share-link-status');
 const letterStoragePrefix = 'birthday-letter-';
 
 function getStoredLetterValue(letterName) {
@@ -45,14 +47,19 @@ function getSharedLetterData() {
   try {
     const rawValue = new URLSearchParams(window.location.search).get('letters');
     if (!rawValue) return null;
-    return JSON.parse(decodeURIComponent(rawValue));
+
+    try {
+      return JSON.parse(rawValue);
+    } catch (error) {
+      return JSON.parse(decodeURIComponent(rawValue));
+    }
   } catch (error) {
     console.warn('Could not read shared letter text.', error);
     return null;
   }
 }
 
-function persistLetterData() {
+function buildShareUrl() {
   const lettersToShare = {};
   let hasContent = false;
 
@@ -70,12 +77,32 @@ function persistLetterData() {
 
   const url = new URL(window.location.href);
   if (hasContent) {
-    url.searchParams.set('letters', encodeURIComponent(JSON.stringify(lettersToShare)));
+    url.searchParams.set('letters', JSON.stringify(lettersToShare));
   } else {
     url.searchParams.delete('letters');
   }
 
-  window.history.replaceState({}, '', url.toString());
+  return url.toString();
+}
+
+function persistLetterData() {
+  const updatedUrl = buildShareUrl();
+  window.history.replaceState({}, '', updatedUrl);
+  return updatedUrl;
+}
+
+async function copyShareLink() {
+  const url = persistLetterData();
+  try {
+    await navigator.clipboard.writeText(url);
+    if (shareLinkStatus) {
+      shareLinkStatus.textContent = 'Link copied! Your mom will see the notes.';
+    }
+  } catch (error) {
+    if (shareLinkStatus) {
+      shareLinkStatus.textContent = 'Copy failed. Please copy the address from the browser bar.';
+    }
+  }
 }
 
 surpriseCards.forEach((card) => {
@@ -148,6 +175,10 @@ letterCards.forEach((card) => {
     }
   });
 });
+
+if (copyLinkButton) {
+  copyLinkButton.addEventListener('click', copyShareLink);
+}
 
 persistLetterData();
 
