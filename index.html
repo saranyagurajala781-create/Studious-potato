@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 42nd Birthday, Mom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <div class="stars"></div>
+    <main class="page-shell">
+      <header class="hero-card">
+        <nav class="top-nav" aria-label="Page sections">
+          <a href="#letters">Letters</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#about">About</a>
+          <a href="#bouquet">Bouquet</a>
+        </nav>
+        <div class="hero-content">
+          <p class="eyebrow">A little birthday garden of love</p>
+          <h1>Happy 42nd Birthday, Mom</h1>
+          <p class="hero-copy">
+            Step through each little doorway and discover a warm wish, a sweet memory, and a joyful celebration made just for you.
+          </p>
+          <div class="hero-actions">
+            <a href="#letters">Open the letters</a>
+            <a href="#bouquet">See the bouquet</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="story-panel">
+        <div class="story-copy">
+          <p class="eyebrow">Welcome to her special corner</p>
+          <h2>This little web is full of gentle surprises.</h2>
+          <p>
+            Every card opens into a new space, just like a thoughtful garden path. Take your time and enjoy the feeling of being wrapped in love.
+          </p>
+        </div>
+        <div class="story-badge">42 ✿</div>
+      </section>
+
+      <section class="card-grid">
+        <article class="card surprise-card" id="letters">
+          <button class="card-toggle" type="button" aria-expanded="false">
+            <span class="card-icon">💌</span>
+            <span class="card-title-group">
+              <strong>Letters from the Heart</strong>
+              <span>Open each letter and write your own sweet message.</span>
+            </span>
+            <span class="toggle-indicator">+</span>
+          </button>
+          <div class="card-body letters-grid">
+            <div class="letter-card surprise-letter" data-letter="Dad">
+              <button class="letter-toggle" type="button" aria-expanded="false">
+                <h3>From Dad</h3>
+                <span>+</span>
+              </button>
+              <span class="letter-sticker">🌼</span>
+              <div class="letter-open-space">
+                <p class="letter-open-title">A little note from Dad</p>
+                <textarea placeholder="Write your letter here..."></textarea>
+              </div>
+            </div>
+            <div class="letter-card surprise-letter" data-letter="Akshara">
+              <button class="letter-toggle" type="button" aria-expanded="false">
+                <h3>From Akshara</h3>
+                <span>+</span>
+              </button>
+              <span class="letter-sticker">🌸</span>
+              <div class="letter-open-space">
+                <p class="letter-open-title">A little note from Akshara</p>
+                <textarea placeholder="Write your letter here..."></textarea>
+              </div>
+            </div>
+            <div class="letter-card surprise-letter" data-letter="Shourya">
+              <button class="letter-toggle" type="button" aria-expanded="false">
+                <h3>From Shourya</h3>
+                <span>+</span>
+              </button>
+              <span class="letter-sticker">💐</span>
+              <div class="letter-open-space">
+                <p class="letter-open-title">A little note from Shourya</p>
+                <textarea placeholder="Write your letter here..."></textarea>
+              </div>
+            </div>
+            <div class="letter-card surprise-letter" data-letter="Saranya">
+              <button class="letter-toggle" type="button" aria-expanded="false">
+                <h3>From Saranya</h3>
+                <span>+</span>
+              </button>
+              <span class="letter-sticker">🌿</span>
+              <div class="letter-open-space">
+                <p class="letter-open-title">A little note from Saranya</p>
+                <textarea placeholder="Write your letter here..."></textarea>
+              </div>
+            </div>
+          </div>
+        </article>
+
+
+        <article class="card surprise-card" id="quiz">
+          <button class="card-toggle" type="button" aria-expanded="false">
+            <span class="card-icon">🎯</span>
+            <span class="card-title-group">
+              <strong>Who Knows Mom Best?</strong>
+              <span>Try this tiny game and see how well you know her.</span>
+            </span>
+            <span class="toggle-indicator">+</span>
+          </button>
+          <div class="card-body">
+            <div class="quiz-question" data-correct="1">
+              <p>What is Mom most known for?</p>
+              <button class="option">Being dramatic</button>
+              <button class="option">Being endlessly caring</button>
+              <button class="option">Sleeping all day</button>
+            </div>
+            <div class="quiz-question" data-correct="1">
+              <p>What does Mom make every day feel like?</p>
+              <button class="option">Busy and rushed</button>
+              <button class="option">Warm and welcoming</button>
+              <button class="option">Confusing and loud</button>
+            </div>
+            <div class="quiz-question" data-correct="0">
+              <p>What is one word that fits Mom best?</p>
+              <button class="option">Amazing</button>
+              <button class="option">Mysterious</button>
+              <button class="option">Grumpy</button>
+            </div>
+            <button id="check-quiz" class="primary-btn">Check my answers</button>
+            <p id="quiz-result" class="quiz-result"></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="full-card surprise-card" id="about">
+        <button class="card-toggle" type="button" aria-expanded="false">
+          <span class="card-icon">🌷</span>
+          <span class="card-title-group">
+            <strong>About Mom</strong>
+            <span>Click to see the wonderful words we use for her.</span>
+          </span>
+          <span class="toggle-indicator">+</span>
+        </button>
+        <div class="card-body">
+          <p>
+            She is the kind of person who gives love freely, lifts others up, and makes life brighter simply by being herself.
+            She is gentle, strong, wise, and full of grace.
+          </p>
+          <div class="about-list">
+            <span>Warm</span>
+            <span>Brilliant</span>
+            <span>Generous</span>
+            <span>Beautiful</span>
+            <span>Strong</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="full-card bouquet-card" id="bouquet">
+        <div class="card-icon">🌼</div>
+        <h2>A Bouquet of Positive Words</h2>
+        <p>For your 42nd birthday, here is a little garden of love and joy.</p>
+        <div class="bouquet-words" id="bouquet-words"></div>
+      </section>
+    </main>
+
+    <script src="script.js?v=3"></script>
+  </body>
+</html>
